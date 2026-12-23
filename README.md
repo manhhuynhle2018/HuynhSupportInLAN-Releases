@@ -6,15 +6,17 @@ HuynhSupportInLAN is a Windows desktop utility for IT support teams and business
 
 ## Official download
 
-> The first public installer is being prepared. The download link will become active after the first verified public release.
+The first public installer will be published after the release signing configuration and clean-machine validation are complete.
 
-**Latest Windows x64 installer:**
+**Latest Windows x64 installer**
 
 [Download HuynhSupportInLAN Setup](https://github.com/manhhuynhle2018/HuynhSupportInLAN-Releases/releases/latest/download/HuynhSupportInLAN_Setup_x64.exe)
 
-**Latest signed update manifest:**
+**Latest signed update manifest**
 
 [update-manifest.json](https://github.com/manhhuynhle2018/HuynhSupportInLAN-Releases/releases/latest/download/update-manifest.json)
+
+The links above become active after the first successful public release. Do not use private GitHub Actions artifacts as customer download links.
 
 ## Installation
 
@@ -27,22 +29,24 @@ Python is not required on customer computers.
 
 ## Updates
 
-HuynhSupportInLAN includes an Update Center. After the official update channel is activated in a signed release, the application checks for stable updates and verifies the Ed25519-signed manifest and installer SHA-256 before offering installation.
+HuynhSupportInLAN includes an Update Center. When the stable update channel is activated, the application checks for updates and verifies the Ed25519-signed manifest and installer SHA-256 before offering installation.
 
-Updates require Internet access when checking or downloading. The application itself can continue to use supported local/offline features without a cloud AI subscription.
+Internet access is required to check or download updates. Supported local/offline features can continue to operate without a cloud AI subscription.
 
-## Release notes and verification
+## Release history and verification
 
-- Open the [Releases page](https://github.com/manhhuynhle2018/HuynhSupportInLAN-Releases/releases).
-- Each release provides its version number and change notes.
-- The updater verifies the signed manifest and installer size/hash before installation.
+- [All official releases](https://github.com/manhhuynhle2018/HuynhSupportInLAN-Releases/releases)
+- Every release includes a versioned installer and release notes.
+- The fixed installer link always points to the latest stable Setup.
+- The updater validates the signed manifest, installer size and SHA-256 before installation.
 
 ## Support
 
-For installation issues or product support, contact the software publisher through the support channel provided with your purchase.
+For installation issues or product support, use the support contact provided with your purchase.
 
-## Important
+## Security notice
 
-- This repository contains public release assets only; it does not contain the private application source code.
-- Do not download installers from unofficial mirrors.
-- AI model downloads may be optional and can be subject to their own licenses and hardware requirements.
+- This repository contains public release assets only; it does not contain the private application source.
+- Download installers only from this repository's Releases page.
+- Optional AI models may have separate download, hardware and license requirements.
+- If the Windows installer is not Authenticode-signed, Windows may show an Unknown Publisher or SmartScreen warning. A verified update manifest protects the updater's download integrity but is not a substitute for Windows code signing.
