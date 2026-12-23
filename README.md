@@ -4,41 +4,44 @@
 
 HuynhSupportInLAN is a Windows desktop utility for IT support teams and businesses managing local networks, shared printers, NAS devices, IP cameras and rented printer fleets.
 
-## Official download
+## Official download — V6.0.0
 
-The first public installer will be published after the release signing configuration and clean-machine validation are complete.
+**[Download HuynhSupportInLAN Setup for Windows x64](https://github.com/manhhuynhle2018/HuynhSupportInLAN-Releases/releases/latest/download/HuynhSupportInLAN_Setup_x64.exe)**
 
-**Latest Windows x64 installer**
+- Current stable version: **6.0.0**
+- Release date: **23 December 2026**
+- Installer: `HuynhSupportInLAN_Setup_x64.exe`
+- Platform: Windows 10/11 x64
+- Python is not required on customer computers.
 
-[Download HuynhSupportInLAN Setup](https://github.com/manhhuynhle2018/HuynhSupportInLAN-Releases/releases/latest/download/HuynhSupportInLAN_Setup_x64.exe)
-
-**Latest signed update manifest**
-
-[update-manifest.json](https://github.com/manhhuynhle2018/HuynhSupportInLAN-Releases/releases/latest/download/update-manifest.json)
-
-The links above become active after the first successful public release. Do not use private GitHub Actions artifacts as customer download links.
+[View V6.0.0 release notes and file verification](https://github.com/manhhuynhle2018/HuynhSupportInLAN-Releases/releases/tag/v6.0.0)
 
 ## Installation
 
-1. Download the official Setup EXE from the latest release.
+1. Download the official Setup EXE using the link above.
 2. Run the installer on Windows 10/11 x64.
 3. Follow the setup wizard.
 4. Launch HuynhSupportInLAN from the Start menu or Desktop shortcut.
 
-Python is not required on customer computers.
+The installer is not Authenticode-signed yet. Windows may display an Unknown Publisher or SmartScreen warning. The update manifest is separately authenticated with the product's pinned Ed25519 key and the installer bytes are verified against the signed SHA-256 and file size.
 
-## Updates
+## Automatic updates
 
-HuynhSupportInLAN includes an Update Center. When the stable update channel is activated, the application checks for updates and verifies the Ed25519-signed manifest and installer SHA-256 before offering installation.
+V6.0.0 includes the configured stable Update Center:
+
+- Manifest URL: [update-manifest.json](https://github.com/manhhuynhle2018/HuynhSupportInLAN-Releases/releases/latest/download/update-manifest.json)
+- Checks for newer stable versions when online.
+- Verifies the Ed25519 signature, HTTPS URL, exact installer size and SHA-256 before offering an update.
+- Requires user confirmation before running the installer.
+- Future releases will be published to this repository by the private source repository's Windows release workflow.
 
 Internet access is required to check or download updates. Supported local/offline features can continue to operate without a cloud AI subscription.
 
-## Release history and verification
+## Release history
 
-- [All official releases](https://github.com/manhhuynhle2018/HuynhSupportInLAN-Releases/releases)
-- Every release includes a versioned installer and release notes.
-- The fixed installer link always points to the latest stable Setup.
-- The updater validates the signed manifest, installer size and SHA-256 before installation.
+[View all official HuynhSupportInLAN releases](https://github.com/manhhuynhle2018/HuynhSupportInLAN-Releases/releases)
+
+Each stable release includes a versioned installer, a fixed-name latest installer alias, a signed update manifest and release notes.
 
 ## Support
 
@@ -46,7 +49,7 @@ For installation issues or product support, use the support contact provided wit
 
 ## Security notice
 
-- This repository contains public release assets only; it does not contain the private application source.
+- This repository contains public release assets only; the source code remains in a separate private repository.
 - Download installers only from this repository's Releases page.
 - Optional AI models may have separate download, hardware and license requirements.
-- If the Windows installer is not Authenticode-signed, Windows may show an Unknown Publisher or SmartScreen warning. A verified update manifest protects the updater's download integrity but is not a substitute for Windows code signing.
+- Never install copies obtained from unofficial mirrors.
