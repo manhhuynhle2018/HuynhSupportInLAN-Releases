@@ -4,25 +4,30 @@
 
 HuynhSupportInLAN is a Windows desktop utility for IT support teams and businesses managing local networks, shared printers, NAS devices, IP cameras and rented printer fleets.
 
-## Official download — V6.2.1
+## Official download — V6.2.2
 
 **[Download HuynhSupportInLAN Setup for Windows x64](https://github.com/manhhuynhle2018/HuynhSupportInLAN-Releases/releases/latest/download/HuynhSupportInLAN_Setup_x64.exe)**
 
-- Current stable version: **6.2.1**
+- Current stable version: **6.2.2**
 - Release date: **23 December 2026**
 - Installer: `HuynhSupportInLAN_Setup_x64.exe`
 - Platform: Windows 10/11 x64
 - Python is not required on customer computers.
 
-[View V6.2.1 release notes and file verification](https://github.com/manhhuynhle2018/HuynhSupportInLAN-Releases/releases/tag/v6.2.1)
+[View V6.2.2 release notes and file verification](https://github.com/manhhuynhle2018/HuynhSupportInLAN-Releases/releases/tag/v6.2.2)
 
-### What's new in V6.2.1
+### What's new in V6.2.2
 
-- **Update Center TLS compatibility:** the updater uses an explicit TLS context backed by the Windows native certificate store through truststore/CryptoAPI.
-- **Verified connections:** manifest checks and installer downloads require valid certificates and hostname verification; TLS 1.2 is the minimum.
-- **No insecure bypass:** certificate validation, Ed25519 manifest verification, installer size and SHA-256 checks remain enforced.
-- **Better diagnostics:** certificate-chain errors now produce actionable guidance without weakening SSL verification.
-- **Windows validation:** CI checks the truststore context and performs a live HTTPS request to the current stable manifest before release.
+- **Correct runtime version reporting:** the release version is stamped directly into the application before build, instead of relying on a build-machine environment variable at customer runtime.
+- **Consistent version identity:** the main window, Update Center and Windows executable metadata report the same release version.
+- **Regression protection:** tests verify runtime and Windows metadata stamping and reject invalid or ambiguous source layouts.
+
+### V6.2.1 TLS compatibility retained
+
+- Update Center uses an explicit TLS context backed by the Windows native certificate store through truststore/CryptoAPI.
+- Manifest checks and installer downloads require valid certificates and hostname verification; TLS 1.2 is the minimum.
+- No insecure TLS bypass is used. Ed25519 manifest verification, exact installer size and SHA-256 checks remain enforced.
+- Windows CI performs a live HTTPS request to the stable signed manifest before release.
 
 ### V6.2.0 features retained
 
@@ -51,11 +56,9 @@ The stable Update Center uses this feed:
 - Uses Windows system certificate trust through the V6.2.1 TLS implementation.
 - Verifies the Ed25519 signature, HTTPS URL, exact installer size and SHA-256 before offering an update.
 - Requires user confirmation before running the installer.
-- V6.2.1 declares `minimum_version: 6.0.0`.
+- V6.2.2 declares `minimum_version: 6.0.0`.
 
-**One-time bootstrap for affected old clients:** A client that currently displays `CERTIFICATE_VERIFY_FAILED` cannot retrieve the manifest to download its own fix. Install V6.2.1 once manually from the official stable download link above. After that installation, the corrected Update Center handles later updates.
-
-Internet access is required to check or download updates. Supported local/offline features can continue to operate without a cloud AI subscription.
+The stable installer alias is unchanged from previous releases.
 
 ## Release history
 
