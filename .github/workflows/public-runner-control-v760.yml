@@ -1,0 +1,20 @@
+name: Public Runner Control V7.6.0 (temporary)
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/public-runner-control-v760.yml"
+permissions:
+  contents: read
+jobs:
+  runner-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Confirm public hosted runner allocation
+        run: |
+          echo "PUBLIC_RUNNER_CONTROL_STARTED"
+          echo "RUNNER_OS=$RUNNER_OS"
+          echo "RUNNER_ARCH=$RUNNER_ARCH"
+          echo "PUBLIC_RUNNER_CONTROL_OK"
